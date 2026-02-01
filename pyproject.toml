@@ -1,0 +1,118 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel", "setuptools-git-versioning>=2.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "habitat_67"
+dynamic = ["version"]
+description = "A liveable city from the distant past"
+readme = {file = "README.md", content-type = "text/markdown"}
+requires-python = ">=3.12.0"
+dependencies = [
+]
+license = "MIT"
+license-files = ["LICEN[CS]E.*"]
+authors = [
+    { name = "Michael Gauci", email = "michaelgauci.mt@gmail.com"}
+]
+keywords = [
+    "python", "urban", "design", "demo"
+]
+classifiers = [
+    # "Topic ::  ",  # available options: https://pypi.org/classifiers/
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python",
+]
+
+[project.urls]
+Homepage = "https://github.com/micmalti/habitat-67"
+
+# [project.scripts]
+habitat_67 = "habitat_67.__main__:main"
+
+[dependency-groups]
+dev = [
+  "vale",
+  "cruft",
+  "ruff",
+  "mdformat",
+  "pytest",
+  "pytest-cov",
+  "hypothesis",
+  "mutmut",
+  "mkdocs",
+  "mkdocs-material",
+  "mkdocstrings-python",
+  "mkdocs-minify-plugin",
+  "mkdocs-git-revision-date-localized-plugin",
+  "mkdocs-gen-files",
+  "mkdocs-literate-nav",
+  "mkdocs-section-index"
+]
+ci = [
+  "ruff",
+  "pytest",
+  "pytest-cov",
+  "hypothesis",
+  "mutmut",
+  "tox",
+  "build",
+  "twine",
+  "mkdocs",
+  "mkdocs-material",
+  "mkdocstrings-python",
+  "mkdocs-minify-plugin",
+  "mkdocs-git-revision-date-localized-plugin",
+  "mkdocs-gen-files",
+  "mkdocs-literate-nav",
+  "mkdocs-section-index"
+]
+
+[tool.pytest.ini_options]
+pythonpath = [
+  "src",
+]
+testpaths = "tests"
+addopts = [
+    "--import-mode=importlib",  # allow tox to run tests against installed version
+    "--cov",  # provide coverage
+    "--cov-report=xml:./coverage/report.xml",
+    "--cov-report=",
+    "-v"  # enable verbose mode
+]
+markers = []
+xfail_strict = true  # avoid overlooking passing tests marked as expected to fail
+
+[tool.mutmut]
+paths_to_mutate = [ "src/habitat_67/" ]
+tests_dir = [ "tests/" ]
+
+[tool.coverage.run]
+branch = true
+include = [
+  "src/*"
+]
+
+[tool.coverage.report]
+exclude_also = [
+  "def __repr__",
+  "if self.debug:",
+  "if settings.DEBUG",
+  "raise AssertionError",
+  "raise NotImplementedError",
+  "if 0:",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
+  "class .*\\bProtocol\\):",
+  "@(abc\\.)?abstractmethod",
+]
+
+[tool.setuptools]
+packages = ["src"]
+
+[tool.setuptools-git-versioning]
+enabled = true
+
+[tool.cruft]
+skip = ["cruft/__init__.py", "tests"]
+
